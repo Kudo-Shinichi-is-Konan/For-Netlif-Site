@@ -3,135 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Simple Blog - Note Style</title>
+    <title>#100均 の記事一覧 - My Simple Blog</title>
     <style>
-        /* note風のシンプルデザインCSS */
-        body {
-            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-            background-color: #ffffff;
-            color: #333;
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        header {
-            border-bottom: 1px solid #e9e9e9;
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            background: white;
-            z-index: 100;
-        }
-
-        .logo {
-            font-weight: bold;
-            font-size: 20px;
-            color: #222;
-            text-decoration: none;
-        }
-
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        .article-card {
-            margin-bottom: 40px;
-            padding-bottom: 30px;
-            border-bottom: 1px solid #f2f2f2;
-            transition: opacity 0.2s;
-            cursor: pointer;
-        }
-
-        .article-card:hover {
-            opacity: 0.7;
-        }
-
-        .article-category {
-            font-size: 12px;
-            color: #888;
-            margin-bottom: 8px;
-        }
-
-        .article-title {
-            font-size: 22px;
-            font-weight: bold;
-            margin: 0 0 10px 0;
-            color: #222;
-        }
-
-        .article-excerpt {
-            font-size: 15px;
-            color: #666;
-            margin-bottom: 15px;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .article-meta {
-            font-size: 13px;
-            color: #999;
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn-affiliate {
-            display: inline-block;
-            background-color: #2cb696; /* noteっぽい緑色 */
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-            font-size: 12px;
-        }
+        /* index.htmlと同じCSS（省略：実際にはコピーして貼り付けてください） */
+        /* ...中略... */
     </style>
 </head>
 <body>
-
-<header>
-    <a href="#" class="logo">My Blog</a>
-    <nav>
-        <button style="border:none; background:none; cursor:pointer;">🔍</button>
-    </nav>
-</header>
-
-<div class="container">
-    <article class="article-card">
-        <div class="article-category">ガジェットレビュー</div>
-        <h2 class="article-title">2026年、本当に買ってよかった仕事道具5選</h2>
-        <p class="article-excerpt">
-            毎日使うものだからこそ、こだわりたい。効率を劇的に変えてくれた最新のツールたちをご紹介します。アフィリエイトリンクはこちらのボタンから。
-        </p>
-        <div class="article-meta">
-            <span>2026/01/17</span>
-            <span>❤️ 120</span>
-        </div>
-        <a href="articles/100yen-2025.html" class="btn-affiliate">続きを読む</a>
-    </article>
-
-    <article class="article-card">
-        <div class="article-category">ライフハック</div>
-        <h2 class="article-title">AIをフル活用してブログ記事を15分で書く方法</h2>
-        <p class="article-excerpt">
-            Geminiを使って構成を作り、自分の体験を肉付けするだけ。挫折しないためのブログ継続術をまとめました。
-        </p>
-        <div class="article-meta">
-            <span>2026/01/15</span>
-            <span>❤️ 85</span>
-        </div>
-        <a href="#" class="btn
+<header><a href="../index.html" class="logo">My Blog</a></header>
+<div class="main-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-title">タグ一覧</div>
+        <ul class="tag-list">
+            <li><a href="lifestyle.html"># ライフスタイル</a></li>
+            <li><a href="gadget.html"># ガジェット</a></li>
+            <li><a href="100yen.html"># 100均</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <div class="section-title">タグ：#100均 の記事一覧</div>
+        
+        <article class="article-card">
+            <div class="article-date">2026/01/18</div>
+            <h2 class="article-title"><a href="../articles/100yen-2025.html">2025年に100円均一で買ってよかったものベスト10</a></h2>
+        </article>
+        
+        <a href="../index.html" style="color:#888; text-decoration:none;">← トップへ戻る</a>
+    </main>
+</div>
+</body>
+</html>
