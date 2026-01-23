@@ -3,180 +3,205 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Simple Blog - トップページ</title>
+    <title>まとめあそばせ - 暮らしを整えるキュレーションサイト</title>
     <style>
-        /* 全体設定 */
+        :root {
+            --primary-purple: #9d8dbd; /* 上品な薄紫色 */
+            --light-purple: #f3f0f9;
+            --accent-purple: #6a5a91;
+            --text-main: #4a4a4a;
+        }
+
         body {
             font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-            background-color: #f9f9f9;
-            color: #333;
+            /* 薄紫色のグラデーション背景 */
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1f0 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
             margin: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            line-height: 1.7;
         }
 
         header {
-            background: white;
-            border-bottom: 1px solid #e9e9e9;
-            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-purple);
+            padding: 20px 0;
+            text-align: center;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
         }
 
         .logo {
+            font-size: 28px;
             font-weight: bold;
-            font-size: 24px;
-            color: #222;
+            color: var(--accent-purple);
             text-decoration: none;
+            letter-spacing: 2px;
         }
 
-        /* 2カラムレイアウト */
-        .main-wrapper {
+        /* 3カラムレイアウトのメインコンテナ */
+        .container {
             display: flex;
-            max-width: 1000px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 40px 20px;
-            gap: 40px;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            gap: 25px;
         }
 
-        /* 左側：サイドバー */
+        /* 左右サイドバー共通 */
         .sidebar {
-            width: 240px;
+            width: 200px;
             flex-shrink: 0;
         }
 
+        .sidebar-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
         .sidebar-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
-            margin-bottom: 15px;
-            color: #666;
-            border-bottom: 2px solid #eee;
+            color: var(--accent-purple);
+            border-bottom: 1px solid var(--light-purple);
+            margin-bottom: 12px;
             padding-bottom: 5px;
         }
 
-        .tag-list {
+        .sidebar-list {
             list-style: none;
             padding: 0;
             margin: 0;
+            font-size: 14px;
         }
 
-        .tag-list li {
-            margin-bottom: 10px;
-        }
-
-        .tag-list a {
+        .sidebar-list li { margin-bottom: 8px; }
+        .sidebar-list a {
             text-decoration: none;
-            color: #444;
-            font-size: 15px;
-            display: block;
-            padding: 5px 0;
-            transition: color 0.2s;
+            color: #666;
+            transition: color 0.3s;
         }
+        .sidebar-list a:hover { color: var(--primary-purple); }
 
-        .tag-list a:hover {
-            color: #2cb696;
-        }
-
-        /* 右側：メインコンテンツ */
-        .content {
+        /* 中央：記事一覧 */
+        .main-content {
             flex-grow: 1;
-        }
-
-        .section-title {
-            font-size: 18px;
-            color: #888;
-            margin-bottom: 20px;
+            max-width: 650px;
         }
 
         .article-card {
             background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            border: 1px solid #eee;
-            transition: transform 0.2s;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(157, 141, 189, 0.1);
+            transition: transform 0.3s;
         }
 
-        .article-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
+        .article-card:hover { transform: translateY(-5px); }
 
-        .article-date {
-            font-size: 13px;
-            color: #999;
-        }
-
+        .article-date { font-size: 13px; color: #aaa; }
         .article-title {
-            font-size: 20px;
-            font-weight: bold;
-            margin: 8px 0;
+            font-size: 22px;
+            margin: 10px 0;
+            color: #333;
         }
-
-        .article-title a {
-            text-decoration: none;
-            color: #222;
-        }
-
-        .tag-label {
+        .article-title a { text-decoration: none; color: inherit; }
+        
+        .tag-badge {
             display: inline-block;
-            background: #f0f0f0;
-            padding: 2px 10px;
-            border-radius: 12px;
+            background: var(--light-purple);
+            color: var(--accent-purple);
+            padding: 2px 12px;
+            border-radius: 20px;
             font-size: 12px;
-            color: #666;
-            margin-top: 10px;
         }
 
-        /* レスポンシブ対応 */
-        @media (max-width: 768px) {
-            .main-wrapper { flex-direction: column; }
-            .sidebar { width: 100%; order: 2; }
-            .content { order: 1; }
+        /* 右サイドバー：広告用 */
+        .ad-space {
+            background: #fff;
+            border: 2px dashed var(--primary-purple);
+            text-align: center;
+            padding: 20px 10px;
+            border-radius: 15px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .ad-label { font-size: 11px; color: #ccc; letter-spacing: 1px; }
+
+        /* スマホ対応 */
+        @media (max-width: 1024px) {
+            .container { flex-wrap: wrap; }
+            .sidebar, .ad-space { width: 100%; order: 2; }
+            .main-content { width: 100%; order: 1; }
         }
     </style>
 </head>
 <body>
 
 <header>
-    <a href="index.html" class="logo">My Blog</a>
+    <a href="index.html" class="logo">まとめあそばせ</a>
 </header>
 
-<div class="main-wrapper">
+<div class="container">
     <aside class="sidebar">
-        <div class="sidebar-title">タグ一覧</div>
-        <ul class="tag-list">
-            <li><a href="tags/lifestyle.html"># ライフスタイル</a></li>
-            <li><a href="tags/gadget.html"># ガジェット</a></li>
-            <li><a href="tags/100yen.html"># 100均</a></li>
-            <li><a href="tags/writing.html"># ライティング</a></li>
-        </ul>
+        <div class="sidebar-box">
+            <div class="sidebar-title">Tags</div>
+            <ul class="sidebar-list">
+                <li><a href="tags/100yen.html"># 100均</a></li>
+                <li><a href="#"># ガジェット</a></li>
+                <li><a href="#"># ライフハック</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-box">
+            <div class="sidebar-title">Archive</div>
+            <ul class="sidebar-list">
+                <li><a href="#">2026年1月</a></li>
+                <li><a href="#">2025年12月</a></li>
+                <li><a href="#">2025年11月</a></li>
+            </ul>
+        </div>
     </aside>
 
-    <main class="content">
-        <div class="section-title">新着記事</div>
-
+    <main class="main-content">
         <article class="article-card">
-            <div class="article-date">2026/01/18</div>
+            <div class="article-date">2026.01.23</div>
             <h2 class="article-title"><a href="articles/100yen-2025.html">2025年に100円均一で買ってよかったものベスト10</a></h2>
-            <div class="tag-label">100均</div>
+            <div class="tag-badge">100均</div>
         </article>
 
         <article class="article-card">
-            <div class="article-date">2026/01/15</div>
-            <h2 class="article-title"><a href="articles/ai-writing.html">AIをフル活用してブログ記事を15分で書く方法</a></h2>
-            <div class="tag-label">ライティング</div>
+            <div class="article-date">2026.01.15</div>
+            <h2 class="article-title"><a href="#">AIをフル活用してブログ記事を15分で書く方法</a></h2>
+            <div class="tag-badge">ライティング</div>
         </article>
 
         <article class="article-card">
-            <div class="article-date">2026/01/10</div>
-            <h2 class="article-title"><a href="articles/gadget-2026.html">2026年、本当に買ってよかった仕事道具5選</a></h2>
-            <div class="tag-label">ガジェット</div>
+            <div class="article-date">2026.01.10</div>
+            <h2 class="article-title"><a href="#">集中力を維持するために読んだ、今月のおすすめ本</a></h2>
+            <div class="tag-badge">読書</div>
         </article>
     </main>
+
+    <aside class="sidebar">
+        <div class="ad-space">
+            <span class="ad-label">ADVERTISEMENT</span>
+            <div style="background:#f9f9f9; height:200px; display:flex; align-items:center; justify-content:center; color:#ccc; font-size:12px;">
+                広告バナーを<br>ここに設置
+            </div>
+            <div style="background:#f9f9f9; height:200px; display:flex; align-items:center; justify-content:center; color:#ccc; font-size:12px;">
+                広告バナーを<br>ここに設置
+            </div>
+        </div>
+    </aside>
 </div>
 
 </body>
