@@ -3,33 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>#100均 の記事一覧 - My Simple Blog</title>
+    <title>My Simple Blog - トップページ</title>
     <style>
-        /* index.htmlと同じCSS（省略：実際にはコピーして貼り付けてください） */
-        /* ...中略... */
+        /* 全体設定 */
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e9e9e9;
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #222;
+            text-decoration: none;
+        }
+
+        /* 2カラムレイアウト */
+        .main-wrapper {
+            display: flex;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 40px 20px;
+            gap: 40px;
+        }
+
+        /* 左側：サイドバー */
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #666;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .tag-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tag-list li {
+            margin-bottom: 10px;
+        }
+
+        .tag-list a {
+            text-decoration: none;
+            color: #444;
+            font-size: 15px;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+
+        .tag-list a:hover {
+            color: #2cb696;
+        }
+
+        /* 右側：メインコンテンツ */
+        .content {
+            flex-grow: 1;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .article-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            transition: transform 0.2s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .article-date {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .article-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .article-title a {
+            text-decoration: none;
+            color: #222;
+        }
+
+        .tag-label {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .main-wrapper { flex-direction: column; }
+            .sidebar { width: 100%; order: 2; }
+            .content { order: 1; }
+        }
     </style>
 </head>
 <body>
-<header><a href="../index.html" class="logo">My Blog</a></header>
+
+<header>
+    <a href="index.html" class="logo">My Blog</a>
+</header>
+
 <div class="main-wrapper">
     <aside class="sidebar">
         <div class="sidebar-title">タグ一覧</div>
         <ul class="tag-list">
-            <li><a href="lifestyle.html"># ライフスタイル</a></li>
-            <li><a href="gadget.html"># ガジェット</a></li>
-            <li><a href="100yen.html"># 100均</a></li>
+            <li><a href="tags/lifestyle.html"># ライフスタイル</a></li>
+            <li><a href="tags/gadget.html"># ガジェット</a></li>
+            <li><a href="tags/100yen.html"># 100均</a></li>
+            <li><a href="tags/writing.html"># ライティング</a></li>
         </ul>
     </aside>
+
     <main class="content">
-        <div class="section-title">タグ：#100均 の記事一覧</div>
-        
+        <div class="section-title">新着記事</div>
+
         <article class="article-card">
             <div class="article-date">2026/01/18</div>
-            <h2 class="article-title"><a href="../articles/100yen-2025.html">2025年に100円均一で買ってよかったものベスト10</a></h2>
+            <h2 class="article-title"><a href="articles/100yen-2025.html">2025年に100円均一で買ってよかったものベスト10</a></h2>
+            <div class="tag-label">100均</div>
         </article>
-        
-        <a href="../index.html" style="color:#888; text-decoration:none;">← トップへ戻る</a>
+
+        <article class="article-card">
+            <div class="article-date">2026/01/15</div>
+            <h2 class="article-title"><a href="articles/ai-writing.html">AIをフル活用してブログ記事を15分で書く方法</a></h2>
+            <div class="tag-label">ライティング</div>
+        </article>
+
+        <article class="article-card">
+            <div class="article-date">2026/01/10</div>
+            <h2 class="article-title"><a href="articles/gadget-2026.html">2026年、本当に買ってよかった仕事道具5選</a></h2>
+            <div class="tag-label">ガジェット</div>
+        </article>
     </main>
 </div>
+
 </body>
 </html>
