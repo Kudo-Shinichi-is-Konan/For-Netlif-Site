@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年1月の記事一覧 - まとめあそばせ</title>
+    <style>
+        /* index.html のデザインを継承 */
+        :root {
+            --primary-purple: #9d8dbd;
+            --light-purple: #f3f0f9;
+            --accent-purple: #6a5a91;
+            --text-main: #4a4a4a;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1f0 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-purple);
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent-purple);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            gap: 25px;
+        }
+
+        /* サイドバー */
+        .sidebar { width: 200px; flex-shrink: 0; }
+        .sidebar-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--accent-purple);
+            border-bottom: 1px solid var(--light-purple);
+            margin-bottom: 12px;
+            padding-bottom: 5px;
+        }
+
+        .sidebar-list { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+        .sidebar-list a { text-decoration: none; color: #666; }
+
+        /* 中央：アーカイブリスト */
+        .main-content { flex-grow: 1; max-width: 650px; }
+        
+        .archive-header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary-purple);
+        }
+
+        .archive-header h1 { font-size: 20px; margin: 0; color: #333; }
+
+        .article-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .article-info { display: flex; flex-direction: column; }
+        .article-date { font-size: 12px; color: #aaa; }
+        .article-title { font-size: 16px; font-weight: bold; margin: 5px 0; }
+        .article-title a { text-decoration: none; color: #333; }
+        .article-title a:hover { color: var(--primary-purple); }
+
+        .tag-badge {
+            background: var(--light-purple);
+            color: var(--accent-purple);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+        }
+
+        /* 右サイドバー：広告 */
+        .ad-space {
+            background: #fff;
+            border: 2px dashed var(--primary-purple);
+            text-align: center;
+            padding: 20px 10px;
+            border-radius: 15px;
+            min-height: 400px;
+        }
+
+        @media (max-width: 1024px) {
+            .container { flex-wrap: wrap; }
+            .sidebar, .ad-space { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="../index.html" class="logo">まとめあそばせ</a>
+</header>
+
+<div class="container">
+    <aside class="sidebar">
+        <div class="sidebar-box">
+            <div class="sidebar-title">Tags</div>
+            <ul class="sidebar-list">
+                <li><a href="../tags/100yen.html"># 100均</a></li>
+                <li><a href="../tags/manga.html"># マンガ</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-box">
+            <div class="sidebar-title">Archive</div>
+            <ul class="sidebar-list">
+                <li><a href="2026-01.html">2026年1月</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="archive-header">
+            <h1>Archive: 2026年1月</h1>
+        </div>
+
+        <article class="article-card">
+            <div class="article-info">
+                <span class="article-date">2026.01.23</span>
+                <h2 class="article-title"><a href="../articles/manga-recommend-2026.html">心が動く、運命の1冊。今読むべき注目のマンガ23選</a></h2>
+            </div>
+            <span class="tag-badge">マンガ</span>
+        </article>
+
+        <article class="article-card">
+            <div class="article-info">
+                <span class="article-date">2026.01.18</span>
+                <h2 class="article-title"><a href="../articles/100yen-2025.html">2025年に100円均一で買ってよかったものベスト10</a></h2>
+            </div>
+            <span class="tag-badge">100均</span>
+        </article>
+
+        <p style="text-align: center; margin-top: 30px;">
+            <a href="../index.html" style="text-decoration: none; color: var(--primary-purple);">← トップページへ戻る</a>
+        </p>
+    </main>
+
+    <aside class="sidebar">
+        <div class="ad-space">
+            <p style="font-size: 11px; color: #ccc;">ADVERTISEMENT</p>
+            <div style="background:#f9f9f9; height:300px; display:flex; align-items:center; justify-content:center; color:#ddd;">AD</div>
+        </div>
+    </aside>
+</div>
+
+</body>
+</html>
